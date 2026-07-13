@@ -149,7 +149,7 @@ export default function Home() {
             <h2 className="section-title mt-4">{t('home.reviewsTitle')}</h2>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {reviewList.map((r, i) => (
+            {(Array.isArray(reviewList) ? reviewList : []).map((r, i) => (
               <figure key={r.author} className={`rounded-bun border-2 border-soot-900 bg-white p-7 shadow-chunky-sm ${i % 2 === 0 ? '-rotate-1' : 'rotate-1'}`}>
                 <div className="mb-3 flex gap-1 text-sun-500">
                   {Array.from({ length: r.stars }).map((_, n) => <Icon key={n} d={Icons.star} className="h-4 w-4" fill="currentColor" stroke="#0a0a0a" strokeWidth={1.5} />)}

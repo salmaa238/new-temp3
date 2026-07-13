@@ -91,9 +91,9 @@ export default function GetHelp() {
                         <label key={it.name} className="flex cursor-pointer items-center justify-between rounded-2xl border-2 border-soot-900 bg-white px-4 py-3 hover:bg-sun-100">
                           <span className="flex items-center gap-3">
                             <input type="checkbox" checked={items.includes(it.name)} onChange={() => toggleItem(it.name)} className="h-4 w-4 accent-ketchup-600" />
-                            <span><span className="font-display text-base uppercase">{it.name}</span><span className="ms-2 text-xs font-bold text-soot-700">× {it.qty}</span></span>
+                            <span><span className="font-display text-base uppercase">{it.name || ''}</span><span className="ms-2 text-xs font-bold text-soot-700">× {it.qty || 1}</span></span>
                           </span>
-                          <span className="text-sm font-black text-ketchup-600">£{(it.price * it.qty).toFixed(2)}</span>
+                          <span className="text-sm font-black text-ketchup-600">£{((it.price || 0) * (it.qty || 1)).toFixed(2)}</span>
                         </label>
                       ))}
                     </div>
